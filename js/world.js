@@ -1,5 +1,5 @@
 // 園區場景：五區由南往北（-z）排，中間步道，左右是展區
-import * as THREE from 'three'; import { Kit, faded, vivid, canvasTex, FONT } from './kit.js?v=10'; import { BUILD } from './animals.js?v=10'; import { ZONES, ZLEN } from './data.js?v=10'; import { t as T } from './i18n.js?v=10';
+import * as THREE from 'three'; import { Kit, faded, vivid, canvasTex, FONT } from './kit.js?v=11'; import { BUILD } from './animals.js?v=11'; import { ZONES, ZLEN } from './data.js?v=11'; import { t as T } from './i18n.js?v=11';
 let seed = 7; const rnd = (a = 0, b = 1) => a + (seed = (seed * 16807) % 2147483647) / 2147483647 * (b - a);
 export const zoneZ = i => -i * ZLEN;
 const LEAF = ['#4f9d4a', '#6db24f', '#3f8a4c', '#86c158'];

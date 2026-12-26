@@ -12,7 +12,8 @@
 ## 檔案
 - `js/data.js` 數值、文字、小知識（調難度改 cost）
 - `js/world.js` 場景與改造物件；`js/animals.js` 動物、人物；`js/kit.js` 造型工具
-- `js/main.js` 遊戲流程、操作、介面；`js/audio.js` 即時合成的音樂音效
+- `js/main.js` 遊戲流程、操作、介面；`js/audio.js` 即時合成的音效＋播放配樂
+- 配樂（2026-12-26 使用者要求「要夠好聽」重做）：`audio/theme.mp3` 主題 40 小節約 89 秒循環（A A B C A，烏克麗麗／木琴／長笛／卡林巴）、`peak.mp3` 尖峰挑戰疊上去的節奏層、`win.mp3` 破關版。全部由 `tools/music/make.py` 作曲合成（樂譜就在程式裡），沒有用現成錄音；改音檔要把 audio.js 的 `mp3?v=` 加 1。手機喇叭放不出低音，混音時 120Hz 以下控制在兩成以內
 - `tools/tests/bot.js` 自動試玩（localhost 主控台 `await import('/tools/tests/bot.js'); runBot()`）
 - `tools/tests/lang.js` 用目前語言玩到破關並檢查文字超出（用法在檔案開頭）
 - `js/i18n.js` 中英雙語（2026-12-26）：程式裡用 `TT('中文','English')`（world.js 是 `T`），`index.html` 用 `data-en`，資料與圖鑑的英文在 `data.js` 最後面；**新增文字要同時寫兩種語言**。第一次開依手機語言決定，之後記住選擇

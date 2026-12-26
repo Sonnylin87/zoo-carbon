@@ -1,5 +1,5 @@
-import * as THREE from 'three'; import { GRID, ZLEN, GOAL, ZONES, WASTE, ANIMALS } from './data.js?v=10'; import { Kit, vivid, canvasTex, FONT } from './kit.js?v=10';
-import { buildWorld, BUILT, PROP, ITEM, station, cart, zoneZ } from './world.js?v=10'; import { BUILD, person } from './animals.js?v=10'; import * as A from './audio.js?v=10'; import { t as TT, EN, setLang } from './i18n.js?v=10';
+import * as THREE from 'three'; import { GRID, ZLEN, GOAL, ZONES, WASTE, ANIMALS } from './data.js?v=11'; import { Kit, vivid, canvasTex, FONT } from './kit.js?v=11';
+import { buildWorld, BUILT, PROP, ITEM, station, cart, zoneZ } from './world.js?v=11'; import { BUILD, person } from './animals.js?v=11'; import * as A from './audio.js?v=11'; import { t as TT, EN, setLang } from './i18n.js?v=11';
 const $ = i => document.getElementById(i), R = Math.random, clamp = THREE.MathUtils.clamp, KEY = 'mzjt-v1', still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const START = ZONES.reduce((a, z) => a + z.base, 0), UPS = ZONES.flatMap((z, i) => z.ups.map(u => ({ ...u, zone: i })));
 const fresh = () => ({ coin: 0, paid: {}, built: {}, dial: {}, open: 1, seen: 0, fixed: 0, picked: 0, time: 0, best: 0, tut: 0, win: false });
@@ -75,7 +75,7 @@ const FLY = 7, SHOW = 14.5, FW = ['#ffd23f', '#ff7043', '#4fc3e0', '#ff8fb1', '#
 function firework(x, y, z) { const c = FW[Math.floor(R() * FW.length)], c2 = R() < .4 ? '#ffffff' : c; for (let i = 0; i < 38; i++) { const a = R() * 6.283, u = R() * 2 - 1, q = Math.sqrt(1 - u * u), v = 3.4 + R() * .9; puff(x, y, z, Math.cos(a) * q * v, u * v + 1, Math.sin(a) * q * v, .15, 1.2 + R() * .5, i % 3 ? c : c2, 3.2); } A.sfx('boom'); }
 function startFinale() {
   S.win = true; S.winT ??= S.time; save(); peak = null; tPeak = 75; combo = 0; endStick(); spots.forEach(s => s.on && setSpot(s, false)); bag.forEach(m => m.visible = false); toastT = 0; $('toast').hidden = true; $('hud').hidden = true; $('fx').replaceChildren(); mode = 'modal';
-  party = { t: still ? FLY : 0, z: ZONES.length, fw: .3, card: false }; $('fh').innerHTML = (EN ? ['Our', 'zoo', 'is', 'green!'] : [...'全園變綠了！']).map((c, i) => `<i style="animation-delay:${i * (EN ? .18 : .11)}s">${c}</i>`).join(EN ? ' ' : ''); $('ff').hidden = true; $('fin').hidden = false; A.sfx('win');
+  party = { t: still ? FLY : 0, z: ZONES.length, fw: .3, card: false }; $('fh').innerHTML = (EN ? ['Our', 'zoo', 'is', 'green!'] : [...'全園變綠了！']).map((c, i) => `<i style="animation-delay:${i * (EN ? .18 : .11)}s">${c}</i>`).join(EN ? ' ' : ''); $('ff').hidden = true; $('fin').hidden = false;
 }
 function stepFinale(dt) {
   const p = party, z = flyZ(p.t); p.t += dt;
@@ -136,7 +136,7 @@ function worldAnim(dt) {
   cartM.visible = !!S.built.ebus && mode !== 'title'; cartM.position.set(0, 0, ebusZ); cartM.rotation.y = ebusD < 0 ? 0 : Math.PI; W.cabs.forEach((c, i) => { const x = ((clock * 1.4 + i * 9) % 36) - 18; c.position.set(x, 13.2 + x * .1, -30); });
 }
 let shown = {}; const txt = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } };
-function view(dt) {
+function view(dt) { A.scene(party ? 'win' : peak ? 'peak' : 'play');
   const target = 1 - clamp((live() - GOAL) / (START - GOAL), 0, 1); clean += (target - clean) * Math.min(1, dt * 1.5); scene.fog.color.lerpColors(SKY[0], SKY[1], mode === 'title' ? .55 + clean * .45 : party ? 1 : clean); scene.background.copy(scene.fog.color);
   const title = mode === 'title'; let fest = false; fest = party && party.t >= FLY; W.far.visible = title || !!(party && flyZ(party.t) > 6); /* 一定要是 true／false：three.js 把 null 當成看得見 */ W.far.scale.y = party && !fest ? clamp((flyZ(party.t) - 6) / 17, .01, 1) : 1; poster.visible = title || !!(party && flyZ(party.t) > 13); me.root.visible = true; guests.forEach(g => g.root.visible = !title && !(party && flyZ(party.t) > 6)); arrowM.visible = false; pads.forEach(p => p.m.visible = !title);
   if (title) { const a = cam.aspect < .8; cam.position.set(Math.sin(clock * .25) * .7, 3.1, a ? 26 : 20); cam.lookAt(0, a ? 2.1 : 2.4, 0); scene.fog.near = 30; scene.fog.far = 95; sun.position.set(-10, 22, 18); sun.target.position.set(0, 0, 3); me.root.position.set(0, 0, 9); me.root.rotation.y = 0; me.arms[1].rotation.z = 2.5 + Math.sin(clock * 5) * .25; bikeM.visible = false; }
@@ -171,4 +171,4 @@ $('bk').onclick = () => { $('bl').innerHTML = Object.keys(ANIMALS).map(n => card
 $('rs').onclick = () => { if (!sure) { sure = true; $('rs').textContent = TT('進度會全部清掉，再按一次確定', 'This erases everything. Tap again to confirm'); return; } S = fresh(); save(); location.reload(); };
 if (S.tut > 0) $('go').textContent = S.win ? TT('自由巡邏', 'Free patrol') : TT('繼續巡邏', 'Continue'); $('load').hidden = true; for (const b of document.querySelectorAll('.lang')) b.onclick = () => { save(); setLang(EN ? 'zh' : 'en'); };
 let lt = performance.now(); let slow = 0, fr = 0; ren.setAnimationLoop(t => { const raw = t - lt; if (raw < 250 && mode === 'play') { slow += raw; if (++fr === 90) { if (slow / 90 > 25 && maxPR > 1) { maxPR = maxPR > 1.5 ? 1.4 : 1; resize(); } fr = slow = 0; } } /* 手機跑不動就降解析度 */ const dt = clamp((t - lt) / 1000, 0, .05); lt = t; step(dt); view(dt); ren.render(scene, cam); });
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__g = { get S() { return S; }, get mode() { return mode; }, step, view, hint: () => hint(), pos, stick: stickV, pads, spots, bag, items, ren, get peak() { return peak; }, get party() { return party; }, startFinale }; // 只給本機測試用
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__g = { get S() { return S; }, get mode() { return mode; }, step, view, hint: () => hint(), pos, stick: stickV, pads, spots, bag, items, ren, get peak() { return peak; }, get party() { return party; }, startFinale, music: A.musicState }; // 只給本機測試用

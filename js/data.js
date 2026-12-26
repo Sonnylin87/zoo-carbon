@@ -1,5 +1,5 @@
 // 名稱、動物介紹、園方做法依臺北市立動物園官網與公開計畫（出處見 docs/design.md）；碳排、費用等數字都是「遊戲設定值」，不是動物園的實際數據；唯一的真實係數是 GRID。
-import { EN } from './i18n.js?v=10';
+import { EN } from './i18n.js?v=11';
 export const GRID = 0.467;        // 台灣 114 年度電力排碳係數（公斤 CO2e／度）
 export const ZLEN = 20;           // 每一區的長度
 export const GOAL = 200;          // 全園每日碳排目標（公斤）
