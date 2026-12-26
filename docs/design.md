@@ -1,5 +1,7 @@
 # 木柵減碳巡邏隊
 
+網址：https://sonnylin87.github.io/zoo-carbon/（GitHub Pages，push `main` 就更新）
+
 直式、單手的 3D 手機網頁遊戲（Three.js，無建置步驟）。2026-12-26 第一版。
 
 ## 玩法
