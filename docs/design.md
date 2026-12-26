@@ -23,3 +23,7 @@
 
 ## 未驗證
 真手機的流暢度與手感（程式會在偏慢時自動降解析度）。
+
+## 檢查遮擋
+改場景後跑：進遊戲後在 localhost 主控台 `await import("/tools/tests/occlusion.js"); await runOcclusion()`，會列出被擋住的紅圈／改造圈／回收站／動物（約 10 秒）。每項 4/20 左右是道具壓到自己的圈，正常。
+踩過的坑：three.js 的 `visible` 只認 `false`，給 `null` 會照樣畫出來（2026-12-26 封面山丘因此蓋住第 3 區以後）。

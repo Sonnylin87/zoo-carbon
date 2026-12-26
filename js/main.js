@@ -1,5 +1,5 @@
 import * as THREE from 'three'; import { GRID, ZLEN, GOAL, ZONES, WASTE, ANIMALS } from './data.js'; import { Kit, vivid, canvasTex, FONT } from './kit.js';
-import { buildWorld, BUILT, PROP, ITEM, station, cart, zoneZ } from './world.js'; import { BUILD, person } from './animals.js'; import * as A from './audio.js';
+import { buildWorld, BUILT, PROP, ITEM, station, cart, zoneZ } from './world.js?v=8'; import { BUILD, person } from './animals.js'; import * as A from './audio.js?v=8';
 const $ = i => document.getElementById(i), R = Math.random, clamp = THREE.MathUtils.clamp, KEY = 'mzjt-v1', still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const START = ZONES.reduce((a, z) => a + z.base, 0), UPS = ZONES.flatMap((z, i) => z.ups.map(u => ({ ...u, zone: i })));
 const fresh = () => ({ coin: 0, paid: {}, built: {}, dial: {}, open: 1, seen: 0, fixed: 0, picked: 0, time: 0, best: 0, tut: 0, win: false });
@@ -21,7 +21,7 @@ let camD = 30, maxPR = 2; function resize() { const w = innerWidth, h = innerHei
 const me = person('#3f9a62', '#5b4232', '#c8a46a', true); scene.add(me.root); const pos = me.root.position; pos.set(0, 0, -2); let face = Math.PI, walk = 0, moved = 0;
 const bikeM = new Kit().tor('#333', 0, .33, .6, .32, .05, 0, Math.PI / 2).tor('#333', 0, .33, -.6, .32, .05, 0, Math.PI / 2).cap('#ffd23f', 0, .55, 0, .05, .8, Math.PI / 2).cap('#ffd23f', 0, .75, .5, .045, .6, -.3).cyl('#333', 0, 1.08, .4, .035, .035, .7, 0, 0, Math.PI / 2).box('#5a3b28', 0, .72, -.25, .26, .09, .32).mesh(); me.root.add(bikeM);
 const LOOK = [['#ff8a65', '#3a2a20'], ['#64b5f6', '#22201e'], ['#ffd54f', '#6b4a2e'], ['#ba8fd8', '#2c2320'], ['#f48fb1', '#4a3020'], ['#80cbc4', '#1e1b1a'], ['#fff3e0', '#7a5030'], ['#e57373', '#2a2422'], ['#aed581', '#3b2c22']];
-const guests = LOOK.map(([a, b], i) => { const p = person(a, b, ['#3f5068', '#7a5c48', '#5d6b52'][i % 3]); p.root.scale.setScalar(i % 3 === 2 ? .72 : .92); p.root.position.set((R() - .5) * 5, 0, -R() * 16 - 2); p.to = new THREE.Vector3().copy(p.root.position); p.wait = R() * 3; p.ph = R() * 6; scene.add(p.root); return p; });
+const guests = LOOK.map(([a, b], i) => { const p = person(a, b, ['#3f5068', '#7a5c48', '#5d6b52'][i % 3]); p.root.scale.setScalar(i % 3 === 2 ? .72 : .92); p.root.position.set((R() - .5) * 5, 0, -R() * 16 - 2); p.to = new THREE.Vector3().copy(p.root.position); p.wait = R() * 3; p.ph = R() * 6; p.root.traverse(m => m.userData.moving = 1); scene.add(p.root); return p; });
 function gait(p, ph, amt) { const s = Math.sin(ph) * amt; p.legs[0].rotation.x = s; p.legs[1].rotation.x = -s; p.arms[0].rotation.x = -s * .8; p.arms[1].rotation.x = s * .8; p.arms[0].rotation.z = -.22; p.arms[1].rotation.z = .22; p.body.position.y = Math.abs(Math.cos(ph)) * amt * .1; p.body.rotation.z = Math.sin(ph) * amt * .07; }
 // ---------- 粒子（碳煙、綠點、彩紙） ----------
 const NP = 420, pm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: .7 }), NP), ps = Array.from({ length: NP }, () => ({ t: 0 })), D = new THREE.Object3D(), Cc = new THREE.Color(); pm.frustumCulled = false; scene.add(pm); let pi = 0;
@@ -125,7 +125,7 @@ function step(dt) {
   if ((tSave -= dt) <= 0) { tSave = 3; save(); }
 }
 function endPeak(ok) { if (S.win) S.best = Math.max(S.best, peak.n); if (ok) { S.coin += 60; A.sfx('done'); burst(pos.x, 2, pos.z, 40); toast('尖峰過關！ +60 綠點', '大家同時用電時，電廠要開更多機組。少用一點，或錯開時間，都很有幫助。'); } else toast('尖峰時間結束', `修好了 ${peak.n} 處，下次再快一點！`, 4); peak = null; tPeak = 75; }
-const cartM = cart(); scene.add(cartM); cartM.visible = false;
+const cartM = cart(); cartM.userData.moving = 1; me.root.traverse(m => m.userData.moving = 1); scene.add(cartM); cartM.visible = false;
 const arrow = new Kit(); arrow.add(new THREE.ConeGeometry(.34, .7, 4), '#ffd23f', 0, 0, .35, Math.PI / 2, 0, 0, 1, 1, .4).box('#ffd23f', 0, 0, -.2, .24, .13, .5, .04); const arrowM = arrow.mesh(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), false); scene.add(arrowM);
 const SKY = ['#d8c79d', '#bfe8ff'].map(c => new THREE.Color(c)); let clean = 0, wig = 0;
 function worldAnim(dt) {
@@ -138,7 +138,7 @@ function worldAnim(dt) {
 let shown = {}; const txt = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } };
 function view(dt) {
   const target = 1 - clamp((live() - GOAL) / (START - GOAL), 0, 1); clean += (target - clean) * Math.min(1, dt * 1.5); scene.fog.color.lerpColors(SKY[0], SKY[1], mode === 'title' ? .55 + clean * .45 : party ? 1 : clean); scene.background.copy(scene.fog.color);
-  const title = mode === 'title'; let fest = false; fest = party && party.t >= FLY; W.far.visible = title || (party && flyZ(party.t) > 6); W.far.scale.y = party && !fest ? clamp((flyZ(party.t) - 6) / 17, .01, 1) : 1; poster.visible = title || !!(party && flyZ(party.t) > 13); me.root.visible = true; guests.forEach(g => g.root.visible = !title && !(party && flyZ(party.t) > 6)); arrowM.visible = false; pads.forEach(p => p.m.visible = !title);
+  const title = mode === 'title'; let fest = false; fest = party && party.t >= FLY; W.far.visible = title || !!(party && flyZ(party.t) > 6); /* 一定要是 true／false：three.js 把 null 當成看得見 */ W.far.scale.y = party && !fest ? clamp((flyZ(party.t) - 6) / 17, .01, 1) : 1; poster.visible = title || !!(party && flyZ(party.t) > 13); me.root.visible = true; guests.forEach(g => g.root.visible = !title && !(party && flyZ(party.t) > 6)); arrowM.visible = false; pads.forEach(p => p.m.visible = !title);
   if (title) { const a = cam.aspect < .8; cam.position.set(Math.sin(clock * .25) * .7, 3.1, a ? 26 : 20); cam.lookAt(0, a ? 2.1 : 2.4, 0); scene.fog.near = 30; scene.fog.far = 95; sun.position.set(-10, 22, 18); sun.target.position.set(0, 0, 3); me.root.position.set(0, 0, 9); me.root.rotation.y = 0; me.arms[1].rotation.z = 2.5 + Math.sin(clock * 5) * .25; bikeM.visible = false; }
   else if (party) {
     const t = party.t, z = flyZ(t), a = cam.aspect < .8, e = clamp((t - FLY * .62) / (FLY * .38), 0, 1), k = e * e * (3 - 2 * e), zz = a ? z : z - 6 * k; cam.position.set(Math.sin(t * 1.5) * 3 * (1 - k) + Math.sin(clock * .25) * .7 * k, 30 + (3.1 - 30) * k, zz); look.set(cam.position.x * (1 - k), (a ? 2.1 : 2.4) * k, (zz - 19) * (1 - k)); cam.lookAt(look);
