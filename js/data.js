@@ -1,4 +1,5 @@
 // 所有數字都是「遊戲設定值」，不是動物園的實際數據；唯一的真實係數是 GRID。
+import { EN } from './i18n.js?v=9';
 export const GRID = 0.467;        // 台灣 114 年度電力排碳係數（公斤 CO2e／度）
 export const ZLEN = 20;           // 每一區的長度
 export const GOAL = 200;          // 全園每日碳排目標（公斤）
@@ -39,3 +40,37 @@ export const ANIMALS = {
   king: { name: '國王企鵝', zone: 4, fact: '脖子有橘黃色的斑。海水變暖，牠們要游到更遠的地方才找得到魚。' },
   jackass: { name: '黑腳企鵝', zone: 4, fact: '來自非洲南部，不住在冰上。動物園在氣溫 24 度以下，才會帶牠們出來散步。' },
 };
+// ---------- 英文 ----------
+if (EN) {
+  const Z = ['Entrance Plaza', 'Formosan Animals', 'Koalas & Pandas', 'African Animals', 'Penguins & Birds'];
+  const U = {
+    led: ['LED lamps', 'LEDs turn more power into light and less into heat, so they use far less electricity for the same brightness.'],
+    bike: ['Work bike', 'Short trips by bike burn no fuel. You move faster now, too!'],
+    cup: ['Cup library', 'Borrow a cup, return a cup. Every throwaway cup avoided is one less to make and burn.'],
+    rain: ['Rain barrels', 'Tap water takes electricity to clean and pump. The real zoo collects rainwater for its animal pools.'],
+    tree: ['Native trees', 'Trees give shade, cool the air with water vapour and store carbon in their wood.'],
+    bag: ['Bigger backpack', 'Now you can carry 16 items. Clean sorting is what lets bottles and cans become something new.'],
+    roof: ['Green roof', 'Plants on the roof block the sun. The rooms stay cooler, so the air conditioner works less.'],
+    curtain: ['Air curtain', 'A wall of moving air at the door stops the cool air from following visitors out.'],
+    inv: ['Inverter aircon', 'Once it reaches the right temperature, an inverter slows down instead of switching on and off at full power.'],
+    solar: ['Solar canopy', 'One roof, two jobs: power on top, shade below.'],
+    ebus: ['Electric shuttle', 'No exhaust pipe here. The cleaner the electricity, the cleaner the ride.'],
+    compost: ['Dung compost', 'Elephants make a LOT of dung every day. As compost, that waste feeds the trees.'],
+    pipe: ['Water reuse pipe', 'This one is real: the bird ponds use rainwater from the hills and recycled water from the Penguin House.'],
+    chill: ['Efficient chiller', 'Penguins must stay cold, so we cannot switch it off. A better machine is the biggest saving.'],
+    batt: ['Battery storage', 'Store spare solar power at noon, then use it in the busy evening hours.'],
+  };
+  ZONES.forEach((z, i) => { z.name = Z[i]; z.ups.forEach(u => { [u.name, u.tip] = U[u.id]; }); if (z.dial) z.dial.who = i === 2 ? 'Koala' : 'Penguin'; });
+  Object.assign(WASTE.lamp, { done: 'Light off!' }); Object.assign(WASTE.tap, { done: 'Tap closed!' }); Object.assign(WASTE.fridge, { done: 'Door shut!' }); Object.assign(WASTE.scooter, { done: 'Engine off!' });
+  const A = {
+    bear: ['Formosan black bear', 'It has a white V on its chest and is the only bear native to Taiwan. Its mountain forests are also a huge carbon store.'],
+    cat: ['Leopard cat', 'The only native wild cat still living in Taiwan. It lives in low hills, so saving hillside woods saves its home.'],
+    koala: ['Koala', 'It eats almost nothing but eucalyptus leaves. Studies found that more CO₂ in the air makes the leaves less nutritious.'],
+    panda: ['Giant panda', 'It spends most of the day eating bamboo. As the climate warms, the places where bamboo can grow will shift.'],
+    elephant: ['African elephant', 'Its big ears are full of blood vessels. Flapping them cools it down: air conditioning with no plug!'],
+    giraffe: ['Giraffe', 'The tallest animal in the world, nearly 2 metres tall at birth. More droughts mean fewer leaves to eat.'],
+    king: ['King penguin', 'It has orange patches on its neck. As the sea warms, it must swim farther to find fish.'],
+    jackass: ['African penguin', 'It comes from southern Africa, not the ice. The zoo only takes them out for walks when it is 24°C or cooler.'],
+  };
+  for (const n in A) [ANIMALS[n].name, ANIMALS[n].fact] = A[n];
+}

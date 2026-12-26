@@ -1,5 +1,5 @@
 // 園區場景：五區由南往北（-z）排，中間步道，左右是展區
-import * as THREE from 'three'; import { Kit, faded, vivid, canvasTex, FONT } from './kit.js'; import { BUILD } from './animals.js'; import { ZONES, ZLEN } from './data.js';
+import * as THREE from 'three'; import { Kit, faded, vivid, canvasTex, FONT } from './kit.js?v=9'; import { BUILD } from './animals.js?v=9'; import { ZONES, ZLEN } from './data.js?v=9'; import { t as T } from './i18n.js?v=9';
 let seed = 7; const rnd = (a = 0, b = 1) => a + (seed = (seed * 16807) % 2147483647) / 2147483647 * (b - a);
 export const zoneZ = i => -i * ZLEN;
 const LEAF = ['#4f9d4a', '#6db24f', '#3f8a4c', '#86c158'];
@@ -38,7 +38,7 @@ export function buildWorld(scene) {
     for (const s of [-1, 1]) for (let j = 0; j < 7; j++) tree(k, s * rnd(10.8, 13), -1.5 - j * 2.8 + rnd(-.6, .6), rnd(1.1, 1.7), i === 3 ? 2 : j % 4 === 3 ? 1 : 0);
     for (const s of [-1, 1]) { bush(k, s * 4.6, -.6, .8); bush(k, s * 5.6, -.5); bush(k, s * 4.8, -18.9, .9); bush(k, s * 6.4, -19, 1.1); }
     if (i === 0) {
-      k.box('#fff4dc', -7, 1.3, -7, 4.6, 2.6, 4.4, .15).box('#e2683c', -7, 2.85, -7, 5.4, .5, 5.2, .2).box('#6d4a34', -6.9, .8, -4.75, 1, 1.6, .12).box('#8fd3ea', -8.4, 1.4, -4.76, 1.1, .8, .1).box('#8fd3ea', -5.5, 1.4, -4.76, 1, .8, .1).box('#fff', -4.65, 1.3, -7, .1, .9, 2.4); put(sign('服務中心', 2.8, .7, '#2f7d4f', '#fff'), -7, 2.35, -4.7);
+      k.box('#fff4dc', -7, 1.3, -7, 4.6, 2.6, 4.4, .15).box('#e2683c', -7, 2.85, -7, 5.4, .5, 5.2, .2).box('#6d4a34', -6.9, .8, -4.75, 1, 1.6, .12).box('#8fd3ea', -8.4, 1.4, -4.76, 1.1, .8, .1).box('#8fd3ea', -5.5, 1.4, -4.76, 1, .8, .1).box('#fff', -4.65, 1.3, -7, .1, .9, 2.4); put(sign(T('服務中心', 'Visitor Center'), 2.8, .7, '#2f7d4f', '#fff'), -7, 2.35, -4.7);
       ground('#d9a05f', 7, -9, 2.6, 5); for (let a = 0; a < 3; a++) for (let q = 0; q < 14; q++) { const t = q / 14 * 6.28, r = .7 + a * .7; k.ball(['#ff6b6b', '#ffd23f', '#ff9ecb'][a], 7 + Math.cos(t) * r, .3, -7 + Math.sin(t) * r, .2).ball('#5aa84c', 7 + Math.cos(t) * r, .12, -7 + Math.sin(t) * r, .22, .14, .22); }
       tree(k, 7, -7, 1.1, 1); tree(k, 7.4, -13.5, 1.3); rock(k, 5.6, -11.5); bush(k, 6, -14.5); tree(k, -7.6, -14, 1.2); bush(k, -5.6, -12.6);
     }
@@ -48,7 +48,7 @@ export function buildWorld(scene) {
       add('cat', 5.6, -6.4, 1, -.5); add('cat', 6.7, -10.4, .72, -.2, .75); k.cyl('#8a5f3c', 6.7, .4, -10.4, .7, .8, .8); rock(k, 8.6, -7, 1.3); bush(k, 8.4, -12); bush(k, 5.6, -13.2, .8); tree(k, 8.8, -4.4);
     }
     if (i === 2) {
-      house(k, -7.1, -9, '#cfe3d1', '#e8dcc0'); house(k, 7.1, -9, '#d7e4c0', '#dcd6b4'); put(sign('無尾熊館', 3.4, .8, '#5f7d8c', '#fff'), -7.1, 2.3, -12.8); put(sign('大貓熊館', 3.4, .8, '#4a7d3a', '#fff'), 7.1, 2.3, -12.8);
+      house(k, -7.1, -9, '#cfe3d1', '#e8dcc0'); house(k, 7.1, -9, '#d7e4c0', '#dcd6b4'); put(sign(T('無尾熊館', 'Koala House'), 3.4, .8, '#5f7d8c', '#fff'), -7.1, 2.3, -12.8); put(sign(T('大貓熊館', 'Panda House'), 3.4, .8, '#4a7d3a', '#fff'), 7.1, 2.3, -12.8);
       for (const [x, z] of [[-5.6, -7.4], [-7.3, -10.2]]) { k.cyl('#c7ab8b', x, 1.3, z - .5, .13, .18, 2.6).ball('#8fb996', x, 2.7, z - .5, .8, .45, .7).ball('#a5c9a3', x + .5, 2.4, z - .3, .45, .3, .4).box('#a87545', x, .82, z - .1, 1.1, .12, .8, .05); } add('koala', -5.6, -7.2, 1, .35, .88); add('koala', -7.3, -10, .8, .4, .88);
       add('panda', 5.9, -8, 1.1, -.35); for (let j = 0; j < 9; j++) { const x = 5.2 + rnd(0, 3.8), z = -12.2 + rnd(0, 1.4); k.cyl('#7cb342', x, 1.1, z, .05, .06, 2.2, 0, 0, rnd(-.1, .1), 7).ball('#8bc34a', x + .15, 2, z, .3, .06, .1, 0, 0, .5).ball('#9ccc65', x - .15, 1.6, z, .3, .06, .1, 0, 0, -.5); } rock(k, 8.6, -6.4);
       for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), glassM); m.position.set(s * 4.35, .85, -8); m.rotation.y = Math.PI / 2; g.add(m); k.box('#fff', s * 4.35, .08, -8, .14, .16, 6).box('#fff', s * 4.35, 1.62, -8, .1, .08, 6, .03); }
@@ -58,7 +58,7 @@ export function buildWorld(scene) {
       add('giraffe', 5.7, -6.8, 1, -.35); add('giraffe', 7.2, -10, .72, -.6); tree(k, 8.6, -12.6, 1.4, 2); rock(k, 5.7, -13, 1, '#c4a77b');
     }
     if (i === 4) {
-      house(k, -7.1, -9, '#a9d6ea', '#f3fbff'); put(sign('企鵝館', 3, .85, '#2a6f97', '#fff'), -7.1, 2.3, -12.8); water(-7.8, -7.3, 1.5, 1.9, .15); for (const [x, z, s] of [[-8.6, -11.6, 1.8], [-5.4, -12, 1.3], [-9, -9.6, 1.2]]) k.ball('#ffffff', x, .1, z, s * .7, s * .8, s * .6).ball('#dff3fb', x + .5, .05, z + .4, s * .5, s * .4, s * .5);
+      house(k, -7.1, -9, '#a9d6ea', '#f3fbff'); put(sign(T('企鵝館', 'Penguin House'), 3, .85, '#2a6f97', '#fff'), -7.1, 2.3, -12.8); water(-7.8, -7.3, 1.5, 1.9, .15); for (const [x, z, s] of [[-8.6, -11.6, 1.8], [-5.4, -12, 1.3], [-9, -9.6, 1.2]]) k.ball('#ffffff', x, .1, z, s * .7, s * .8, s * .6).ball('#dff3fb', x + .5, .05, z + .4, s * .5, s * .4, s * .5);
       add('king', -5.9, -10.6, 1, .3); add('king', -7, -10.7, .9, .2); add('jackass', -5.5, -9.5, 1, .4); add('jackass', -5.2, -6, .9, .6); add('jackass', -6.3, -4.9, .85, .2);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(7, 1.5), glassM); m.position.set(-4.35, .85, -8.4); m.rotation.y = Math.PI / 2; g.add(m); k.box('#fff', -4.35, 1.62, -8.4, .1, .08, 7, .03).box('#fff', -4.35, .08, -8.4, .14, .16, 7);
       fence(k, 4.4, 4.4, -15, -3, 1); ground('#a9d27c', 7.2, -9, 2.8, 5.8); water(7.1, -8.6, 2.2, 3.3); add('bird', 6.2, -7.2, 1, -.6, 0); add('bird', 7.8, -9.4, .9, .5, 0); add('bird', 6.6, -12.6, 1, -.3); tree(k, 9, -4.6); tree(k, 8.8, -13, 1.2); for (let j = 0; j < 8; j++) k.cyl('#7da453', 8.6 + rnd(0, .6), .6, -6 - rnd(0, 5), .03, .04, 1.2, 0, 0, rnd(-.2, .2), 5);
@@ -69,7 +69,7 @@ export function buildWorld(scene) {
     let gate = null; if (i < ZONES.length - 1) {
       gate = new THREE.Group(); gate.position.z = -ZLEN; const q = new Kit(); for (const s of [-1, 1]) q.box('#a87545', s * 3.8, .8, 0, .35, 1.6, .35); const posts = q.mesh(mat); g.add(posts); posts.position.z = -ZLEN;
       for (const s of [-1, 1]) { const d = new Kit(); for (const y of [.4, .8, 1.15]) d.box('#d9a05f', -s * 1.75, y, 0, 3.4, .16, .12); d.box('#c08a55', -s * .3, .75, 0, .16, 1.1, .16).box('#c08a55', -s * 3.2, .75, 0, .16, 1.1, .16); const m = d.mesh(mat); m.position.x = s * 3.6; m.userData.s = s; gate.add(m); }
-      const sg = sign('下一區：' + ZONES[i + 1].name, 4.2, .8, '#fff8e6', '#5a3b28'); sg.position.set(0, 1.55, .16); sg.rotation.x = -.45; gate.add(sg); gate.userData.sign = sg; g.add(gate);
+      const sg = sign(T('下一區：', 'Next: ') + ZONES[i + 1].name, 4.2, .8, '#fff8e6', '#5a3b28'); sg.position.set(0, 1.55, .16); sg.rotation.x = -.45; gate.add(sg); gate.userData.sign = sg; g.add(gate);
     }
     zones.push({ g, u, mat, gate, grey: .8, open: 0 });
   });
@@ -81,7 +81,7 @@ export function buildWorld(scene) {
   const far = new THREE.Group(), h = new Kit(); for (let j = 0; j < 13; j++) h.ball(['#6aa870', '#5c9a68', '#7bb67a'][j % 3], -48 + j * 8, -3, -42 - (j % 3) * 8, 11, 11 + (j * 5 % 7) * 1.6, 7); const hm = h.mesh(vivid, false); far.add(hm);
   // 大門只在封面出現，遊戲中會擋到主角
   const q = new Kit(); for (const s of [-1, 1]) q.box('#8a5a3a', s * 4.6, 2.4, .6, .9, 4.8, .9, .15).box('#a9714a', s * 4.6, .3, .6, 1.2, .6, 1.2, .1).ball('#4f9d4a', s * 4.6, 5, .6, .9, .5, .8).ball('#6db24f', s * 5.2, 4.7, .7, .6, .5, .6);
-  q.box('#2f7d4f', 0, 4.9, .6, 9.4, 1.5, .5, .2); far.add(q.mesh()); const gs = sign('木柵動物園', 7.4, 1.25, '#2f7d4f', '#ffe27a'); gs.position.set(0, 4.9, .87); far.add(gs);
+  q.box('#2f7d4f', 0, 4.9, .6, 9.4, 1.5, .5, .2); far.add(q.mesh()); const gs = sign(T('木柵動物園', 'Taipei Zoo'), 7.4, 1.25, '#2f7d4f', '#ffe27a'); gs.position.set(0, 4.9, .87); far.add(gs);
   const cabs = []; for (let j = 0; j < 4; j++) { const c = new Kit(); c.box(['#ff7043', '#ffd23f', '#4fc3e0', '#ff8fb1'][j], 0, 0, 0, 1.5, 1.3, 1.1, .35).box('#e8f8ff', 0, .12, .5, 1.05, .55, .16, .06).cyl('#555', 0, 1.05, 0, .04, .04, .9); const m = c.mesh(vivid, false); far.add(m); cabs.push(m); }
   const cable = new Kit().cyl('#5a6a66', 0, 14.5, -30, .035, .035, 70, 0, 0, Math.PI / 2 - .1); far.add(cable.mesh(vivid, false)); scene.add(far);
   return { zones, animals, waters, waterM, far, cabs };

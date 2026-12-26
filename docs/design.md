@@ -14,7 +14,8 @@
 - `js/world.js` 場景與改造物件；`js/animals.js` 動物、人物；`js/kit.js` 造型工具
 - `js/main.js` 遊戲流程、操作、介面；`js/audio.js` 即時合成的音樂音效
 - `tools/tests/bot.js` 自動試玩（localhost 主控台 `await import('/tools/tests/bot.js'); runBot()`）
-- 改 js 要把 `index.html` 的 `?v=` 加 1（子模組有改請強制重新整理）
+- `js/i18n.js` 中英雙語（2026-12-26）：程式裡用 `TT('中文','English')`（world.js 是 `T`），`index.html` 用 `data-en`，資料與圖鑑的英文在 `data.js` 最後面；**新增文字要同時寫兩種語言**。第一次開依手機語言決定，之後記住選擇
+- 改 js 要把 `index.html` 和所有 `js/*.js` 裡 import 的 `?v=` 一起加 1（要同一個數字，不然同一個模組會載入兩份）
 
 ## 事實與設定
 - 真實：台灣 114 年度電力排碳係數 0.467 kg CO2e／度（新聞報導的能源署公告）；園區收集雨水供水池、鳥園水池用企鵝館中水（北市府文件）；黑腳企鵝 24°C 以下才戶外散步（新聞）。
