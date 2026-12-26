@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>木柵減碳巡邏隊</title>
+<meta name="claude:search" content="直式 3D 手機小遊戲。玩家當動物園的減碳巡邏員，用一根手指走動，撿回收、關掉浪費的燈和水龍頭、賺綠點蓋節能設備，讓五個園區從灰撲撲變回鮮豔。節能減碳教育遊戲，玩法類似放置型模擬經營（idle arcade）。A mobile zoo energy-saving game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#2f7d4f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css?v=2"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body><canvas id="c" aria-label="動物園 3D 畫面"></canvas>
+<div id="hud" hidden>
+  <div id="top"><div id="coin"><i class="leaf"></i><b id="cn">0</b></div>
+    <div id="carbon"><div><span>每日碳排</span><b><span id="kg">500</span> 公斤</b></div><div id="bar"><i id="fill"></i><u id="goal"></u></div></div>
+    <button id="bp" aria-label="暫停選單"><i></i><i></i></button></div>
+  <div id="task" aria-live="polite"><b id="tz"></b><span id="tt"></span></div>
+  <div id="peak" hidden><b>尖峰用電！</b><span id="pk"></span><div><i id="pf"></i></div></div>
+</div>
+<div id="fx"></div><div id="stick" hidden><i></i></div>
+<div id="toast" hidden><b></b><p></p></div>
+<section id="title"><div id="logo"><small>木柵動物園</small><h1>減碳巡邏隊</h1></div>
+  <div class="foot"><button id="go" class="big">開始巡邏</button><p id="load">正在叫醒動物…</p><p class="note">一根手指就能玩。自製同人作品，非動物園官方遊戲；遊戲裡的碳排與溫度是簡化設定，不是園方數據。</p></div></section>
+<section id="dial" class="dim" hidden><div class="card"><h2>調整室溫</h2><img id="di" alt=""><p id="ds" class="say"></p><p id="dt"></p><input id="dr" type="range" step="1" aria-label="室溫"><div id="dp"><span>耗電</span><div><i id="df"></i></div></div><button id="dok" class="big">就用這個溫度</button></div></section>
+<section id="done" class="dim" hidden><div class="card"><h2 id="nh"></h2><div id="nc"></div><p id="np"></p><button id="nok" class="big">打開下一區</button></div></section>
+<section id="menu" class="dim" hidden><div class="card"><h2>休息一下</h2><button id="res" class="big">繼續巡邏</button><button id="snd"></button><button id="bk">動物圖鑑</button><button id="rs">重新開始</button></div></section>
+<section id="book" class="dim" hidden><div class="card"><h2>動物圖鑑</h2><div id="bl"></div><button id="bx" class="big">關閉</button></div></section>
+<noscript>這個遊戲需要 JavaScript。</noscript>
+<script type="module" src="js/main.js?v=5"></script></body></html>
